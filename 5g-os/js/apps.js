@@ -19,11 +19,17 @@
       <div class="screen-preview"><div class="mini-window"><b>5G OS</b><p>桌面預覽</p></div></div>
       <div class="settings-fields">
         <label>主題<select data-setting="theme">${Object.entries(system.themes).map(([key, [name]]) => `<option value="${key}">${name}</option>`).join('')}</select></label>
-        <label>桌布<select data-setting="wallpaper"><option value="auto">跟隨主題</option>${Object.entries(system.wallpapers).map(([key, [name]]) => `<option value="${key}">${name}</option>`).join('')}</select></label>
+        <label>桌布<select data-setting="wallpaper"></select></label>
       </div></div>`;
     const theme = one(root, '[data-setting="theme"]'), wallpaper = one(root, '[data-setting="wallpaper"]');
+    let optionsTheme;
     const update = () => {
-      theme.value = system.getTheme();
+      const activeTheme = system.getTheme();
+      theme.value = activeTheme;
+      if (activeTheme !== optionsTheme) {
+        wallpaper.replaceChildren(new Option('跟隨主題', 'auto'), ...Object.entries(system.availableWallpapers()).map(([key, [name]]) => new Option(name, key)));
+        optionsTheme = activeTheme;
+      }
       wallpaper.value = system.getWallpaper();
       one(root, '.screen-preview').style.setProperty('--preview', system.background());
     };
@@ -303,12 +309,17 @@
     const history=[];
     let index=0, effect=null, drops=[];
     const fortunes=['今天很適合整理筆記，找到一個之前漏掉的好點子。','試著問一個好問題，班上可能有人有意想不到的答案。','先完成最小的一件事，接下來會比較順。','今天適合和同學交換一本書或一個新發現。','把一個困難的題目分成兩步，你會更快看見解法。','今天給自己一點練習時間，進步會出現在下一次。','一個小小的幫忙，有機會讓同學度過更順利的一天。'];
-    function line(value) {
+    function line(value, kind) {
       const item=document.createElement('div');
       item.textContent=value;
+      if (kind) item.insertAdjacentHTML('afterbegin', system.icon(kind, 'luna-terminal-icon'));
       lines.append(item);
       while(lines.children.length>200)lines.firstElementChild.remove();
       lines.scrollTop=lines.scrollHeight;
+    }
+    function commandError(message, kind = 'error') {
+      line(message, kind);
+      system.playSound('error');
     }
     function matrixFrame() {
       const width=canvas.clientWidth,height=canvas.clientHeight;
@@ -325,14 +336,17 @@
     }
     function toggleMatrix() {
       if(effect!==null){clearInterval(effect);effect=null;canvas.hidden=true;line('矩陣特效已關閉。');return;}
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches){line('裝置已設定減少動態效果。');return;}
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){line('裝置已設定減少動態效果。', 'info');return;}
       canvas.hidden=false;effect=setInterval(matrixFrame,60);line('矩陣特效已開啟。再次輸入 matrix 可關閉。');
     }
     const commands={
       help:()=>line('help · about · date · theme <win98|winxp|win7|dark5g> · fortune · matrix · clear'),
       about:()=>line('5G OS v1.0（五年庚班靜態實驗室）｜' + system.themes[system.getTheme()][0]),
       date:()=>line(system.getDate()+'（Asia/Taipei）'),
-      theme:args=>line(system.setTheme(args[0])?'已套用 '+system.themes[args[0]][0]:'用法：theme <win98|winxp|win7|dark5g>'),
+      theme:args=>{
+        if (system.setTheme(args[0])) line('已套用 '+system.themes[args[0]][0]);
+        else commandError('用法：theme <win98|winxp|win7|dark5g>', 'warning');
+      },
       fortune:()=>{
         const day=system.getDayKey();
         const stamp=[...day].reduce((total,char)=>(total*31+char.charCodeAt(0))>>>0,0);
@@ -348,7 +362,7 @@
       input.value='';history.push(raw);index=history.length;
       line('5G:\\> '+raw);
       const [name,...args]=raw.toLowerCase().split(/\s+/);
-      if(Object.hasOwn(commands,name))commands[name](args);else line('找不到指令。請輸入 help。');
+      if(Object.hasOwn(commands,name))commands[name](args);else commandError('找不到指令。請輸入 help。');
     });
     input.addEventListener('keydown',event=>{
       if(!['ArrowUp','ArrowDown'].includes(event.key))return;

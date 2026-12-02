@@ -4,7 +4,7 @@
   const icon = window.OSIcons;
   const bounded = (value, low, high) => Math.min(Math.max(value, low), Math.max(low, high));
   const control = (action, label, symbol = action) => '<button type="button" data-action="' + action +
-    '" title="' + label + '" aria-label="' + label + '">' + icon(symbol) + '</button>';
+    '" data-control-glyph="' + symbol + '" title="' + label + '" aria-label="' + label + '">' + icon(symbol) + '</button>';
 
   class WindowManager {
     constructor(space, tabs) {
@@ -12,6 +12,7 @@
       this.tabs = tabs;
       this.windows = new Map();
       this.active = null;
+      this.desktopSnapshot = null;
       this.z = 1;
       new ResizeObserver(() => this.windows.forEach(record => this.applyRect(record))).observe(space);
     }
@@ -42,6 +43,7 @@
     }
 
     focus(record, keyboard = false) {
+      this.restoreDesktop();
       record.minimized = false;
       if (this.active !== record) record.element.style.zIndex = String(++this.z);
       this.active = record;
@@ -68,7 +70,9 @@
       const toggle = record.element.querySelector('[data-action="maximize"]');
       toggle.title = label;
       toggle.setAttribute('aria-label', label);
-      toggle.innerHTML = icon(record.maximized ? 'restore' : 'maximize');
+      const symbol = record.maximized ? 'restore' : 'maximize';
+      toggle.dataset.controlGlyph = symbol;
+      toggle.innerHTML = icon(symbol);
       this.applyRect(record);
       this.updateStates();
     }
@@ -83,7 +87,42 @@
     }
 
     closeAll() {
+      this.desktopSnapshot = null;
       [...this.windows.values()].forEach(record => this.close(record));
+      this.space.dispatchEvent(new Event('os-desktop-state'));
+    }
+
+    toggleDesktop() {
+      if (this.desktopSnapshot) {
+        this.restoreDesktop();
+        return;
+      }
+      const visible = [...this.windows.values()].filter(record => !record.minimized);
+      if (!visible.length) return;
+      this.desktopSnapshot = visible;
+      for (const record of visible) record.minimized = true;
+      this.active = null;
+      this.updateStates();
+      this.space.dispatchEvent(new Event('os-desktop-state'));
+    }
+
+    restoreDesktop() {
+      const snapshot = this.desktopSnapshot;
+      if (!snapshot) return;
+      this.desktopSnapshot = null;
+      for (const record of snapshot) {
+        if (this.windows.get(record.id) === record) record.minimized = false;
+      }
+      this.focusTop();
+      this.space.dispatchEvent(new Event('os-desktop-state'));
+    }
+
+    updateIcon(id, name) {
+      const record = this.windows.get(id);
+      if (!record) return;
+      for (const image of [record.element.querySelector('.titlebar > .os-icon'), record.tab.querySelector('.os-icon')]) {
+        icon.replace(image, name);
+      }
     }
 
     bindDrag(record, handle, resize) {

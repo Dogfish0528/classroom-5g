@@ -1,0 +1,13 @@
+[data-theme="win98"] .window-controls { gap: 2px; }
+[data-theme="win98"] .window-controls button {
+  width: 24px; height: 23px; padding: 0; border: 1px solid; border-color: #fff #000 #000 #fff;
+  border-radius: 0; background: #c0c0c0; color: #000;
+  box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #808080; filter: none;
+}
+[data-theme="win98"] .window-controls button:hover { background: #d0d0d0; }
+[data-theme="win98"] .window-controls button:is(:active,[data-demo-state="active"]) {
+  border-color: #000 #fff #fff #000; box-shadow: inset 1px 1px #808080, inset -1px -1px #dfdfdf;
+  background: #bcbcbc; padding: 2px 0 0 2px;
+}
+[data-theme="win98"] .window-controls button:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+[data-theme="win98"] .window-controls .os-icon { width: 13px; height: 13px; shape-rendering: crispEdges; }

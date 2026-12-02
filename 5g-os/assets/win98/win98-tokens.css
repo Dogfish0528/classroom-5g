@@ -1,0 +1,58 @@
+@import url("./controls/bevel-controls.css");
+
+[data-theme="win98"] {
+  --win98-face: #c0c0c0;
+  --win98-light: #fff;
+  --win98-soft: #dfdfdf;
+  --win98-shadow: #808080;
+  --win98-dark: #000;
+  --win98-title: linear-gradient(90deg,#00005b,#0b3690 54%,#1484b5);
+  --win98-inactive: linear-gradient(90deg,#4e5157,#8b9299);
+  --win98-font: Tahoma, "Microsoft Sans Serif", "PMingLiU", "新細明體", sans-serif;
+}
+[data-theme="win98"] body { font-family: var(--win98-font); }
+[data-theme="win98"] .wallpaper::after { display: none; }
+[data-theme="win98"] img.os-icon { image-rendering: pixelated; }
+[data-theme="win98"] .desktop-icon .os-icon { filter: none; width: 42px; height: 42px; }
+[data-theme="win98"] .desktop-icon { text-shadow: 1px 1px #101828, -1px 0 #09363c; }
+[data-theme="win98"] .desktop-icon:is(:hover,[aria-pressed="true"]) { border-color: #b5effa; background: #073b70b0; }
+[data-theme="win98"] .os-window {
+  padding: 2px; border: 1px solid; border-color: var(--win98-light) var(--win98-dark) var(--win98-dark) var(--win98-light);
+  border-radius: 0; background: var(--win98-face); color: #141414;
+  box-shadow: inset 1px 1px var(--win98-soft), inset -1px -1px var(--win98-shadow), 2px 3px #00192058;
+}
+[data-theme="win98"] .titlebar { min-height: 32px; padding: 3px 4px 3px 6px; color: #fff; background: var(--win98-title); }
+[data-theme="win98"] .os-window[data-active="false"] .titlebar { background: var(--win98-inactive); }
+[data-theme="win98"] .window-title { font-weight: 700; }
+[data-theme="win98"] .window-app { border-top: 1px solid #686868; }
+[data-theme="win98"] .taskbar { border-color: #fff; background: var(--win98-face); box-shadow: inset 0 1px var(--win98-soft); }
+[data-theme="win98"] :is(.start-button,.task-tab,.ui-button,.power-screen button) {
+  border: 1px solid; border-color: #fff #000 #000 #fff; border-radius: 0; background: var(--win98-face);
+  box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #808080;
+}
+[data-theme="win98"] :is(.start-button,.task-tab,.ui-button,.power-screen button):hover { background: #d1d1d1; }
+[data-theme="win98"] :is(.start-button,.task-tab,.ui-button,.power-screen button):active,
+[data-theme="win98"] :is(.start-button[aria-expanded="true"],.task-tab[data-state="active"],.ui-button[aria-pressed="true"]) {
+  border-color: #000 #fff #fff #000; background: #dfdfdf; box-shadow: inset 1px 1px #808080, inset -1px -1px #f0f0f0;
+}
+[data-theme="win98"] .tray { border: 1px solid; border-color: #808080 #fff #fff #808080; background: #c0c0c0; }
+[data-theme="win98"] .tray button { position: relative; border-color: transparent; background: transparent; }
+[data-theme="win98"] .tray button:hover { border-color: #fff #808080 #808080 #fff; }
+[data-theme="win98"] #tray-sound[aria-pressed="false"]::after { content: ""; position: absolute; inset: 48% 6px auto; height: 2px; background: #a00625; transform: rotate(-45deg); pointer-events: none; }
+[data-theme="win98"] .tray-clock { font-family: var(--win98-font); }
+[data-theme="win98"] #clock-icon { display: none; }
+[data-theme="win98"] .start-menu {
+  display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 0; padding: 2px; width: min(285px,calc(100% - 10px));
+  border: 1px solid; border-color: #fff #000 #000 #fff; border-radius: 0;
+  box-shadow: inset 1px 1px #dfdfdf,inset -1px -1px #808080,4px 5px #00162863;
+}
+[data-theme="win98"] .win98-menu-brand {
+  display: flex; align-items: center; justify-content: start; padding-block: 8px;
+  writing-mode: vertical-rl; transform: rotate(180deg); background: var(--win98-title); color: #fff;
+  font-size: 1.04rem; font-weight: 800; letter-spacing: .1em;
+}
+[data-theme="win98"] .win98-menu-list { min-width: 0; padding: 2px 4px; }
+[data-theme="win98"] .win98-menu-list button { min-height: 30px; padding-block: 3px; }
+[data-theme="win98"] .win98-menu-list button:is(:hover,:focus-visible) { background: #000080; color: #fff; }
+[data-theme="win98"] .win98-menu-list .theme-shortcuts button[aria-pressed="true"] { background: #344477; color: #fff; }
+[data-theme="win98"] .os-icon.luna-terminal-icon { display: inline-block; margin-inline-end: .4em; }

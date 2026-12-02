@@ -1,0 +1,12 @@
+[data-theme="dark5g"] .window-controls { gap: 5px; }
+[data-theme="dark5g"] .window-controls button {
+  width: 27px; height: 26px; padding: 1px; border: 1px solid #5b7d9766; border-radius: 8px;
+  background: #161f32c9; color: #8ee8f0; filter: none; transition: box-shadow .16s, background .16s;
+}
+[data-theme="dark5g"] .window-controls button[data-action="close"] { color: #ffa2bf; border-color: #ad5c8880; }
+[data-theme="dark5g"] .window-controls button:hover {
+  border-color: #83ebf4; background: #1e405a; box-shadow: 0 0 8px #22d3ee66;
+}
+[data-theme="dark5g"] .window-controls button[data-action="close"]:hover { border-color: #ef8fac; background: #5c253d; box-shadow: 0 0 8px #e65d8d70; }
+[data-theme="dark5g"] .window-controls button:is(:active,[data-demo-state="active"]) { background: #10222c; box-shadow: inset 0 0 8px #22d3ee73; }
+[data-theme="dark5g"] .window-controls .os-icon { width: 12px; height: 12px; }

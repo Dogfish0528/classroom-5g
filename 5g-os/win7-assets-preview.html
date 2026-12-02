@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="win7">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Win7 Aero 素材預覽｜5G OS</title>
+  <link rel="icon" href="./assets/win7/icons/start-orb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/themes.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./assets/win7/win7-tokens.css">
+  <style>
+    [data-theme="win7"] { min-height:100%; height:auto; overflow:auto; }
+    [data-theme="win7"] body { display:block; min-height:100vh; height:auto; overflow:visible; background:#e8f0f5; color:#182e46; }
+    .masthead { background:#152f4f; color:#edfaff; border-bottom:4px solid #85cddd; }
+    .masthead > div, main { width:min(1152px,100% - 32px); margin:auto; }
+    .masthead > div { padding:34px 0 22px; }
+    h1 { margin:0; line-height:1.15; font-size:clamp(1.9rem,4vw,3.1rem); letter-spacing:.01em; }
+    .masthead p { margin:6px 0 15px; color:#c6e9fa; }
+    .masthead nav { display:flex; flex-wrap:wrap; gap:8px; }
+    .masthead a { color:#effbff; text-decoration:none; border:1px solid #7397b7; border-radius:4px; padding:3px 10px; }
+    .masthead a:hover { background:#2f5576; }
+    main { padding:12px 0 42px; }
+    section.gallery { margin:22px 0 0; }
+    h2 { margin:0 0 9px; font-size:1.32rem; }
+    h3 { margin:0 0 7px; font-size:.98rem; }
+    figure { margin:0; }
+    .icons { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr)); gap:8px; }
+    .icons figure,.posters figure,.audio,.control-panel { background:#f8fcff; border:1px solid #b8ccdd; border-radius:5px; }
+    .icons figure { padding:9px 5px; text-align:center; }
+    .samples { display:flex; justify-content:center; align-items:end; gap:9px; }
+    .samples span { display:grid; justify-items:center; color:#4b627b; font-size:.69rem; }
+    code { font-size:.73rem; overflow-wrap:anywhere; }
+    .posters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .posters figure:first-child { grid-column:1/-1; }
+    .posters figure { overflow:hidden; }
+    .posters img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+    .posters figcaption { padding:5px 9px; }
+    .posters strong { margin-inline-end:8px; }
+    .interface { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:10px; align-items:start; }
+    .desktop-demo { position:relative; border:1px solid #507792; border-radius:8px; }
+    .stage { display:grid; place-items:center; min-height:330px; padding:18px; background:#234d77 url("./assets/win7/wallpapers/harmony.svg") center/cover; border-radius:7px 7px 0 0; }
+    [data-theme="win7"] .demo-window { position:relative; width:min(100%,390px); pointer-events:auto; }
+    [data-theme="win7"] .demo-window[data-max="true"] { width:100%; }
+    .demo-window .window-app { padding:12px; }
+    .demo-window label { display:block; margin:5px 0; }
+    .demo-window p { margin:0 0 7px; }
+    .demo-window select { margin-inline-start:5px; }
+    [data-theme="win7"] .demo-menu { position:absolute; left:4px; bottom:47px; }
+    .demo-toolbar .task-tab { max-width:150px; }
+    .control-panel { padding:10px; }
+    .control-sample { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; margin:7px 0; }
+    .control-sample .window-controls { display:flex; }
+    .audio { display:flex; flex-wrap:wrap; gap:7px; padding:10px; }
+    .audio .ui-button .os-icon { width:23px; height:23px; }
+    #cue-status { flex-basis:100%; min-height:1.4em; margin:0; }
+    @media (max-width:640px) { .posters,.interface { grid-template-columns:1fr; } .stage { padding:12px; } }
+  </style>
+  <script src="./js/icons.js" defer></script>
+  <script src="./assets/win7/win7-sounds.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><div>
+    <h1>Windows 7 Aero 素材預覽</h1>
+    <p>5G OS · Aero 玻璃素材包</p>
+    <nav aria-label="預覽區塊"><a href="#icons">圖示</a><a href="#posters">桌布</a><a href="#components">介面元件</a><a href="#sounds">音效</a></nav>
+  </div></header>
+  <main>
+    <section class="gallery" id="icons"><h2>向量圖示</h2><div class="icons" id="icon-grid"></div></section>
+    <section class="gallery" id="posters">
+      <h2>寬螢幕桌布</h2>
+      <div class="posters">
+        <figure><a href="./assets/win7/wallpapers/harmony.svg"><img src="./assets/win7/wallpapers/harmony.svg" alt="在深藍底上交織的藍色光束與中央光暈"></a><figcaption><strong>極光藍絲帶</strong><code>harmony.svg</code></figcaption></figure>
+        <figure><a href="./assets/win7/wallpapers/aurora.svg"><img src="./assets/win7/wallpapers/aurora.svg" alt="夜空與山巒上方的青綠極光"></a><figcaption><strong>青綠極光</strong><code>aurora.svg</code></figcaption></figure>
+        <figure><a href="./assets/win7/wallpapers/nature.svg"><img src="./assets/win7/wallpapers/nature.svg" alt="山景、晨光與泛著波紋的清澈湖畔"></a><figcaption><strong>湖畔晨曦</strong><code>nature.svg</code></figcaption></figure>
+      </div>
+    </section>
+    <section class="gallery" id="components">
+      <h2>Aero 介面元件</h2>
+      <div class="interface">
+        <div class="desktop-demo">
+          <div class="stage">
+            <section id="demo-window" class="os-window demo-window" data-active="true" aria-labelledby="demo-title">
+              <header class="titlebar"><span data-preview-icon="display"></span><h3 class="window-title" id="demo-title">外觀與主題</h3><div class="window-controls" id="live-controls"></div></header>
+              <div class="window-app">
+                <p>操作視窗、開始圓球與右側的「顯示桌面」。</p>
+                <label><input type="checkbox" id="inactive"> 顯示非作用中視窗</label>
+                <label>桌布<select id="wallpaper-choice"><option value="harmony">極光藍絲帶</option><option value="aurora">青綠極光</option><option value="nature">湖畔晨曦</option></select></label>
+              </div>
+            </section>
+          </div>
+          <div class="taskbar demo-toolbar">
+            <button type="button" class="start-button" id="demo-start" aria-label="開始" aria-controls="demo-menu" aria-expanded="false" data-preview-icon="start"></button>
+            <button type="button" class="task-tab" id="demo-tab" aria-controls="demo-window" aria-pressed="true"><span data-preview-icon="display"></span>外觀與主題</button>
+            <div class="tray"><span data-preview-icon="volume"></span><span data-preview-icon="trayTheme"></span><span class="tray-clock">09:41</span></div>
+            <button type="button" class="show-desktop" id="demo-desktop" aria-label="顯示桌面" aria-pressed="false" title="顯示桌面"></button>
+          </div>
+          <nav class="start-menu popup demo-menu" id="demo-menu" aria-label="試用開始選單" hidden>
+            <div class="start-menu-header"><span data-preview-icon="about"></span>5G User</div>
+            <div class="aero-menu-columns"><div><button type="button"><span data-preview-icon="note"></span>記事本</button><button type="button"><span data-preview-icon="paint"></span>小畫家</button></div><div><button type="button"><span data-preview-icon="computer"></span>5G 電腦</button><button type="button"><span data-preview-icon="display"></span>外觀與主題</button></div></div>
+            <div class="aero-menu-footer"><button type="button" data-sample-cue="shutdown"><span data-preview-icon="power"></span>關機</button><button type="button" data-sample-cue="startup"><span data-preview-icon="refresh"></span>重新啟動</button></div>
+          </nav>
+        </div>
+        <div class="control-panel">
+          <h3>相連控制鍵三態</h3>
+          <div id="control-states"></div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" id="sounds">
+      <h2>玻璃風鈴音效</h2>
+      <div class="audio">
+        <button type="button" class="ui-button" data-sample-cue="startup"><span data-preview-icon="start"></span>開機</button>
+        <button type="button" class="ui-button" data-sample-cue="shutdown"><span data-preview-icon="power"></span>關機</button>
+        <button type="button" class="ui-button" data-sample-cue="click"><span data-preview-icon="volume"></span>點擊</button>
+        <button type="button" class="ui-button" data-sample-cue="error"><span data-preview-icon="error"></span>錯誤</button>
+        <button type="button" class="ui-button" id="stop-cue">停止</button>
+        <p id="cue-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const $ = selector => document.querySelector(selector);
+      const icon = window.OSIcons;
+      const files = ['my-computer','recycle-bin-empty','recycle-bin-full','notepad','paint','minesweeper','cmd','display-properties','system-info','folder','start-orb','shutdown','restart','tray-volume','tray-theme','dialog-info','dialog-warning','dialog-error'];
+      $('#icon-grid').innerHTML = files.map(name => '<figure><div class="samples">' + [48,32,16].map(size => '<span><img alt="" width="' + size + '" height="' + size + '" src="./assets/win7/icons/' + name + '.svg">' + size + ' px</span>').join('') + '</div><figcaption><code>' + name + '.svg</code></figcaption></figure>').join('');
+      document.querySelectorAll('[data-preview-icon]').forEach(node => {
+        const markup = icon(node.dataset.previewIcon);
+        if (node.matches('button')) node.innerHTML = markup;
+        else node.outerHTML = markup;
+      });
+      const controls = { minimize:'最小化', maximize:'最大化', restore:'還原', close:'關閉' };
+      function control(action, state = '') {
+        return '<button type="button" aria-label="' + controls[action] + '" data-action="' + action + '"' + (state ? ' tabindex="-1" aria-hidden="true" data-demo-state="' + state + '"' : '') + '>' + icon(action) + '</button>';
+      }
+      $('#control-states').innerHTML = [['normal','一般'],['hover','懸停'],['active','按下']].map(([state,label]) => '<div class="control-sample"><span>' + label + '</span><div class="window-controls" inert>' + Object.keys(controls).map(action => control(action,state)).join('') + '</div></div>').join('');
+      const live = $('#live-controls'), demo = $('#demo-window'), toggle = $('#demo-desktop'), tab = $('#demo-tab');
+      live.innerHTML = control('minimize') + control('maximize') + control('close');
+      const setShown = show => {
+        demo.hidden = !show;
+        toggle.setAttribute('aria-pressed', String(!show));
+        tab.setAttribute('aria-pressed', String(show));
+      };
+      live.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        if (['maximize','restore'].includes(button.dataset.action)) {
+          const maximized = demo.dataset.max !== 'true';
+          demo.dataset.max = String(maximized);
+          const action = maximized ? 'restore' : 'maximize';
+          button.dataset.action = action;
+          button.setAttribute('aria-label', controls[action]);
+          button.innerHTML = icon(action);
+        } else { setShown(false); tab.focus(); }
+      });
+      for (const button of [toggle,tab]) button.addEventListener('click', () => setShown(demo.hidden));
+      $('#inactive').addEventListener('change', event => { demo.dataset.active = String(!event.target.checked); });
+      $('#wallpaper-choice').addEventListener('change', event => {
+        $('.stage').style.backgroundImage = 'url("./assets/win7/wallpapers/' + event.target.value + '.svg")';
+      });
+      const menu = $('#demo-menu'), start = $('#demo-start');
+      function showMenu(show) {
+        menu.hidden = !show;
+        start.setAttribute('aria-expanded', String(show));
+      }
+      start.addEventListener('click', () => showMenu(menu.hidden));
+      menu.addEventListener('click', event => { if (event.target.closest('button')) { showMenu(false); start.focus(); } });
+      document.addEventListener('pointerdown', event => { if (!menu.contains(event.target) && !start.contains(event.target)) showMenu(false); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) { showMenu(false); start.focus(); } });
+
+      const status = $('#cue-status');
+      let playback = 0;
+      document.querySelectorAll('[data-sample-cue]').forEach(button => button.addEventListener('click', async () => {
+        const id = ++playback;
+        const label = button.textContent.trim();
+        try {
+          const duration = await window.Win7Sounds.play(button.dataset.sampleCue);
+          if (id !== playback) return;
+          status.textContent = '正在播放「' + label + '」。';
+          setTimeout(() => {
+            if (id === playback) status.textContent = '「' + label + '」播放完畢。';
+          }, duration * 1000);
+        } catch (error) {
+          if (id === playback) status.textContent = error.message;
+        }
+      }));
+      $('#stop-cue').addEventListener('click', () => {
+        playback++;
+        window.Win7Sounds.stop();
+        status.textContent = '已停止播放。';
+      });
+    });
+  </script>
+</body>
+</html>

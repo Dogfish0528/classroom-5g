@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" role="img"><title>經典藍綠點陣桌布</title>
+<defs><pattern id="dither" width="8" height="8" patternUnits="userSpaceOnUse"><path fill="#007a7a" d="M0 0h1v1H0zM4 4h1v1H4z"/><path fill="#008787" d="M1 1h1v1H1zM5 5h1v1H5z"/></pattern></defs>
+<rect width="1600" height="900" fill="#008080"/><rect width="1600" height="900" fill="url(#dither)" opacity=".7"/>
+</svg>

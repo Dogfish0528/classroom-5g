@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="win98" class="theme-preview">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows 98 素材預覽｜5G OS</title>
+  <link rel="icon" href="./assets/win98/icons/start-flag.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/themes.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./assets/win98/win98-tokens.css">
+  <link rel="stylesheet" href="./css/theme-assets-preview.css">
+  <script src="./js/icons.js" defer></script>
+  <script src="./js/theme-synth.js" defer></script>
+  <script src="./assets/win98/win98-sounds.js" defer></script>
+  <script src="./js/theme-assets-preview.js" defer></script>
+</head>
+<body>
+  <header class="preview-banner">
+    <div class="preview-wrap">
+      <h1>Windows 98 素材預覽</h1>
+      <nav aria-label="預覽區塊"><a href="#icons">圖示</a><a href="#wallpapers">桌布</a><a href="#components">介面元件</a><a href="#sounds">音效</a></nav>
+    </div>
+  </header>
+  <main class="preview-wrap preview-gallery">
+    <section id="icons" aria-labelledby="icons-title"><h2 id="icons-title">向量圖示</h2><div class="preview-icons" id="preview-icons"></div></section>
+    <section id="wallpapers" aria-labelledby="wallpapers-title"><h2 id="wallpapers-title">寬螢幕桌布</h2><div class="preview-wallpapers" id="preview-wallpapers"></div></section>
+    <section id="components" aria-labelledby="components-title">
+      <h2 id="components-title">介面元件</h2>
+      <div class="preview-interface">
+        <div class="preview-desktop">
+          <div class="preview-stage">
+            <section class="os-window preview-window" id="preview-window" data-active="true" aria-labelledby="preview-window-title">
+              <header class="titlebar">
+                <span data-preview-icon="display"></span>
+                <h3 class="window-title" id="preview-window-title">外觀與主題</h3>
+                <div class="window-controls" id="preview-controls"></div>
+              </header>
+              <div class="window-app">
+                <p>試用標題列控制鈕、開始選單和工作列。</p>
+                <label><input id="preview-inactive" type="checkbox"> 顯示非作用中標題列</label>
+                <label>桌布<select id="preview-wallpaper"></select></label>
+              </div>
+            </section>
+          </div>
+          <div class="taskbar preview-task">
+            <button type="button" class="start-button" id="preview-start" aria-controls="preview-menu" aria-expanded="false"><span data-preview-icon="start"></span>開始</button>
+            <button type="button" class="task-tab" id="preview-tab" data-state="active" aria-controls="preview-window" aria-pressed="true"><span data-preview-icon="display"></span><span>外觀與主題</span></button>
+            <div class="tray"><span data-preview-icon="volume"></span><span data-preview-icon="trayTheme"></span><span class="tray-clock">09:41</span></div>
+          </div>
+          <nav class="start-menu popup preview-menu" id="preview-menu" aria-label="開始選單範例" hidden></nav>
+        </div>
+        <section class="preview-control-samples" aria-labelledby="control-states-title">
+          <h3 id="control-states-title">控制鈕狀態</h3><div id="preview-control-states"></div>
+        </section>
+      </div>
+    </section>
+    <section id="sounds" aria-labelledby="sounds-title">
+      <h2 id="sounds-title">系統音效試聽</h2>
+      <div class="preview-audio">
+        <button type="button" class="ui-button" data-cue="startup"><span data-preview-icon="start"></span>開機</button>
+        <button type="button" class="ui-button" data-cue="shutdown"><span data-preview-icon="power"></span>關機</button>
+        <button type="button" class="ui-button" data-cue="click"><span data-preview-icon="volume"></span>點擊</button>
+        <button type="button" class="ui-button" data-cue="error"><span data-preview-icon="error"></span>錯誤</button>
+        <button type="button" class="ui-button" id="preview-audio-stop">停止</button>
+        <p id="preview-audio-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

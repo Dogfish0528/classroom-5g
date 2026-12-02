@@ -6,11 +6,25 @@
   <meta name="description" content="五年庚班的 5G OS 復古網頁桌面">
   <title>5G OS｜五年庚班</title>
   <link rel="icon" href="./assets/os.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/winxp/xp-tokens.css">
   <link rel="stylesheet" href="./css/themes.css">
   <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./assets/win7/win7-tokens.css">
+  <link rel="stylesheet" href="./assets/win98/win98-tokens.css">
+  <link rel="stylesheet" href="./assets/dark5g/dark5g-tokens.css">
+  <link rel="stylesheet" href="./assets/win98/win98-tokens.css">
+  <link rel="stylesheet" href="./assets/dark5g/dark5g-tokens.css">
   <script defer src="./js/icons.js"></script>
   <script defer src="./js/windowManager.js"></script>
   <script defer src="./js/apps.js"></script>
+  <script defer src="./assets/winxp/xp-sounds.js"></script>
+  <script defer src="./assets/win7/win7-sounds.js"></script>
+  <script defer src="./js/theme-synth.js"></script>
+  <script defer src="./assets/win98/win98-sounds.js"></script>
+  <script defer src="./assets/dark5g/dark5g-sounds.js"></script>
+  <script defer src="./js/theme-synth.js"></script>
+  <script defer src="./assets/win98/win98-sounds.js"></script>
+  <script defer src="./assets/dark5g/dark5g-sounds.js"></script>
   <script defer src="./js/main.js"></script>
 </head>
 <body>
@@ -22,13 +36,14 @@
     <nav class="popup desktop-menu" id="desktop-menu" aria-label="桌面選單" hidden></nav>
   </main>
   <footer class="taskbar">
-    <button id="start-button" class="start-button" type="button" aria-controls="start-menu" aria-expanded="false"></button>
+    <button id="start-button" class="start-button" type="button" aria-label="開始" aria-controls="start-menu" aria-expanded="false"></button>
     <nav class="window-tabs" id="window-tabs" aria-label="開啟的視窗"></nav>
     <div class="tray">
       <button id="tray-theme" type="button" title="快速切換主題" aria-label="快速切換主題"></button>
       <button id="tray-sound" type="button" title="系統音效" aria-label="系統音效" aria-pressed="true"></button>
       <div class="tray-clock"><span id="clock-icon" aria-hidden="true"></span><time id="clock"></time></div>
     </div>
+    <button id="show-desktop" class="show-desktop" type="button" aria-label="顯示桌面" aria-pressed="false" title="顯示桌面" hidden></button>
   </footer>
   <nav class="popup start-menu" id="start-menu" aria-label="開始選單" hidden></nav>
   <section class="power-screen" id="power-screen" aria-label="電源狀態" hidden>

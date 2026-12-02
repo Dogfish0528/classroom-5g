@@ -30,5 +30,48 @@
     lose: '<circle cx="24" cy="24" r="18" fill="#ffd363" stroke="#8f6533" stroke-width="2"/><path d="m14 17 6 6m0-6-6 6m14-6 6 6m0-6-6 6m-11 10q7-7 14 0" fill="none" stroke="#503946" stroke-width="2.5"/>'
   };
 
-  window.OSIcons = (name, classes = '') => '<svg class="os-icon ' + classes + '" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + (art[name] || art.folder) + '</svg>';
+  const sharedFiles = {
+    computer: 'my-computer', trash: 'recycle-bin-empty', trashFull: 'recycle-bin-full',
+    note: 'notepad', paint: 'paint', mine: 'minesweeper', terminal: 'cmd',
+    display: 'display-properties', about: 'system-info', folder: 'folder',
+    start: 'start-flag', power: 'shutdown', refresh: 'restart',
+    volume: 'tray-volume', muted: 'tray-volume', trayTheme: 'tray-theme',
+    error: 'dialog-error', info: 'dialog-info', warning: 'dialog-warning'
+  };
+  const fallbacks = { trayTheme: 'display', error: 'about', info: 'about', warning: 'about' };
+  const iconPacks = {
+    win98: sharedFiles, winxp: sharedFiles,
+    win7: { ...sharedFiles, start: 'start-orb' },
+    dark5g: { ...sharedFiles, start: 'start-logo' }
+  };
+  const pixelControls = {
+    minimize: '<path d="M8 30h24v6H8z" fill="currentColor"/>',
+    maximize: '<path d="M8 8h32v32H8zm5 10v17h22V18z" fill="currentColor" fill-rule="evenodd"/>',
+    restore: '<path d="M18 7h23v22h-7v-5h3V13H22v3h-4zM7 17h26v25H7zm4 9v12h18V26z" fill="currentColor" fill-rule="evenodd"/>',
+    close: '<path d="M8 8h6l10 10L34 8h6v6L30 24l10 10v6h-6L24 30 14 40H8v-6l10-10L8 14z" fill="currentColor"/>'
+  };
+  const neonControls = {
+    minimize: '<path d="M11 29h26" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+    maximize: '<rect x="11" y="11" width="26" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="4"/>',
+    restore: '<path d="M19 17v-4q0-3 3-3h13q3 0 3 3v13q0 3-3 3h-4" fill="none" stroke="currentColor" stroke-width="4"/><rect x="10" y="18" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="4"/>',
+    close: '<path d="m13 13 22 22m0-22L13 35" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
+  };
+  const controlPacks = { win98: pixelControls, dark5g: neonControls };
+  function icon(name, classes = '') {
+    const attributes = 'class="os-icon ' + classes + '" data-os-icon="' + name + '" aria-hidden="true"';
+    const theme = document.documentElement.dataset.theme;
+    const file = iconPacks[theme]?.[name];
+    if (file) return '<img ' + attributes + ' alt="" draggable="false" src="./assets/' + theme + '/icons/' + file + '.svg">';
+    const glyph = controlPacks[theme]?.[name] || art[fallbacks[name] || name] || art.folder;
+    return '<svg ' + attributes + ' viewBox="0 0 48 48" focusable="false">' + glyph + '</svg>';
+  }
+  icon.replace = (element, name = element.dataset.osIcon) => {
+    const classes = [...element.classList].filter(value => value !== 'os-icon').join(' ');
+    element.outerHTML = icon(name, classes);
+  };
+  icon.refresh = () => document.querySelectorAll('[data-os-icon]').forEach(element => {
+    const name = element.dataset.osIcon;
+    if (Object.hasOwn(sharedFiles, name) || Object.hasOwn(pixelControls, name)) icon.replace(element);
+  });
+  window.OSIcons = icon;
 })();

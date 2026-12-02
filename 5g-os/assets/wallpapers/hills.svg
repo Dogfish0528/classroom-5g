@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#177bcc"/><stop offset="1" stop-color="#9ee5fa"/></linearGradient>
+    <linearGradient id="hill" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#83bd38"/><stop offset="1" stop-color="#286a2d"/></linearGradient>
+    <linearGradient id="ground" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#c0db57"/><stop offset="1" stop-color="#42952c"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <circle cx="1200" cy="238" r="100" fill="#fff6c3" opacity=".85"/>
+  <g fill="#e9faff" opacity=".85">
+    <path d="M175 310c29-27 60-23 80-13 29-41 99-43 130 0 32-11 65-4 89 13z"/>
+    <path d="M890 345c45-36 88-23 111-7 32-41 104-41 134 0 31-8 54-3 73 7z"/>
+    <path d="M600 202c26-22 58-20 81-7 19-29 68-29 87 0 27-8 42-1 54 7z"/>
+  </g>
+  <path d="M0 558c270-6 381-144 643-147 260-3 464 106 957 96v393H0Z" fill="url(#hill)"/>
+  <path d="M0 725c230-117 362-150 616-128 282 24 501 74 984-120v423H0Z" fill="url(#ground)"/>
+  <path d="M0 843c328-114 584-134 827-129 382 8 545-53 773-119v305H0Z" fill="#377d32" opacity=".52"/>
+</svg>

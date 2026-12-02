@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="win98">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="五年庚班的 5G OS 復古網頁桌面">
+  <title>5G OS｜五年庚班</title>
+  <link rel="icon" href="./assets/os.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/themes.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <script defer src="./js/icons.js"></script>
+  <script defer src="./js/windowManager.js"></script>
+  <script defer src="./js/apps.js"></script>
+  <script defer src="./js/main.js"></script>
+</head>
+<body>
+  <noscript>請開啟 JavaScript 以使用 5G OS 桌面。</noscript>
+  <main id="desktop" class="desktop" aria-label="5G OS 桌面">
+    <div class="wallpaper" aria-hidden="true"></div>
+    <div class="desktop-icons" id="desktop-icons" aria-label="桌面捷徑"></div>
+    <div class="window-space" id="window-space"></div>
+    <nav class="popup desktop-menu" id="desktop-menu" aria-label="桌面選單" hidden></nav>
+  </main>
+  <footer class="taskbar">
+    <button id="start-button" class="start-button" type="button" aria-controls="start-menu" aria-expanded="false"></button>
+    <nav class="window-tabs" id="window-tabs" aria-label="開啟的視窗"></nav>
+    <div class="tray">
+      <button id="tray-theme" type="button" title="快速切換主題" aria-label="快速切換主題"></button>
+      <button id="tray-sound" type="button" title="系統音效" aria-label="系統音效" aria-pressed="true"></button>
+      <div class="tray-clock"><span id="clock-icon" aria-hidden="true"></span><time id="clock"></time></div>
+    </div>
+  </footer>
+  <nav class="popup start-menu" id="start-menu" aria-label="開始選單" hidden></nav>
+  <section class="power-screen" id="power-screen" aria-label="電源狀態" hidden>
+    <div id="power-logo" aria-hidden="true"></div>
+    <h1 id="power-title"></h1>
+    <p id="power-status" role="status"></p>
+    <button id="power-on" type="button" hidden>開機</button>
+  </section>
+  <p class="toast" id="notification" role="status" hidden></p>
+</body>
+</html>

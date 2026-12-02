@@ -1,0 +1,41 @@
+:root, [data-theme="win98"] {
+  color-scheme: light;
+  --desk:#008080; --surface:#c0c0c0; --paper:#f3f1e8; --panel:#d5d5d2;
+  --text:#171818; --muted:#465051; --line:#676b6b; --edge:#fff; --shadow:#383c3c;
+  --title:linear-gradient(100deg,#061553,#123574 52%,#27688c); --title-text:#fff;
+  --inactive:linear-gradient(90deg,#535b62,#88939a); --task:#c0c0c0;
+  --start:linear-gradient(#e9eae5,#b7bcbc); --start-text:#141b21;
+  --button:linear-gradient(#eee,#c1c2c0); --accent:#0b3c78; --accent-text:#fff;
+  --selection:#dce8f5; --radius:0px; --control-radius:0px; --blur:0px; --frame-style:outset;
+  --wall-text:#fff;
+}
+[data-theme="winxp"] {
+  color-scheme:light;
+  --desk:#247fcb; --surface:#ece9d8; --paper:#fffced; --panel:#f5f1dd;
+  --text:#17243a; --muted:#4c5d6c; --line:#6593bf; --edge:#f9fcff; --shadow:#174a99;
+  --title:linear-gradient(#67b6ff 0%,#2272df 19%,#1352bf 43%,#226de0 89%,#0a397f);
+  --title-text:#fff; --inactive:linear-gradient(#9fb8dd,#6988b9); --task:linear-gradient(#65a6ff,#2456af 55%,#103a87);
+  --start:linear-gradient(#88c15e,#407d2b 52%,#2b5922); --start-text:#fff;
+  --button:linear-gradient(#fff,#dce7f3); --accent:#184fa2; --accent-text:#fff; --selection:#e6eefb;
+  --radius:10px; --control-radius:4px; --blur:0px; --frame-style:solid; --wall-text:#fff;
+}
+[data-theme="win7"] {
+  color-scheme:light;
+  --desk:#164587; --surface:#d8ecf6d9; --paper:#f0f9ffef; --panel:#d6eaf6d9;
+  --text:#162c43; --muted:#425971; --line:#7796b0; --edge:#f4ffff; --shadow:#244c77;
+  --title:linear-gradient(#f5feffec,#b6deffd0 48%,#75b8dbe3 50%,#d8f2fbe8);
+  --title-text:#142e44; --inactive:linear-gradient(#f1f5f6e0,#b9cbd9ce); --task:linear-gradient(#243f64ed,#15283deb 49%,#142235ed 50%,#213c58);
+  --start:radial-gradient(ellipse at 50% 15%,#2597c6,#173d68 70%); --start-text:#fff;
+  --button:linear-gradient(#fff,#d6e7f1); --accent:#205989; --accent-text:#fff; --selection:#caebfc;
+  --radius:11px; --control-radius:5px; --blur:12px; --frame-style:solid; --wall-text:#fff;
+}
+[data-theme="dark5g"] {
+  color-scheme:dark;
+  --desk:#101727; --surface:#172138da; --paper:#182137; --panel:#202d46;
+  --text:#eef5fc; --muted:#a8bdd2; --line:#445773; --edge:#516582; --shadow:#101824;
+  --title:linear-gradient(105deg,#293a62,#344467,#243c52); --title-text:#f2fbff;
+  --inactive:linear-gradient(90deg,#28303e,#3e4959); --task:#131c2beb;
+  --start:linear-gradient(135deg,#2f605e,#244b57); --start-text:#f1fcfb;
+  --button:linear-gradient(#2e4059,#27354e); --accent:#79dbcb; --accent-text:#102b33; --selection:#284358;
+  --radius:12px; --control-radius:6px; --blur:12px; --frame-style:solid; --wall-text:#edf9ff;
+}

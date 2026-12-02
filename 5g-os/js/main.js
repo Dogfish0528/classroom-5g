@@ -178,15 +178,15 @@
     context.querySelector('button').focus();
   }
   function power(mode) {
+    if (!powerScreen.hidden) return;
     playSound('shutdown');
     manager.closeAll();
     select();
     powerScreen.hidden = false;
-    $('#power-on').hidden = true;
     $('#power-title').textContent = mode === 'restart' ? '正在重新啟動 5G OS' : '5G OS 已關機';
-    $('#power-status').textContent = mode === 'restart' ? '載入桌面…' : '可以安全地關閉這個分頁。';
+    $('#power-status').textContent = mode === 'restart' ? '載入桌面…' : '正在返回班級網站…';
     if (mode === 'restart') setTimeout(() => { boot(); playSound('startup'); }, 950);
-    else { $('#power-on').hidden = false; $('#power-on').focus(); }
+    else setTimeout(() => window.location.replace('https://classroom-5g-universe.vercel.app/'), 400);
   }
   function boot() { powerScreen.hidden = true; drawShortcuts(); open('computer', false); }
 
@@ -295,10 +295,6 @@
     updateSound();
     if (!sound) audioPacks[theme]?.stop();
     else playSound('click');
-  });
-  $('#power-on').addEventListener('click', () => {
-    playSound('startup');
-    boot();
   });
   function clock() {
     const now = new Date(), time = $('#clock');

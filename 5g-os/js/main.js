@@ -177,16 +177,15 @@
     context.style.top = Math.max(0, Math.min(y, desktop.clientHeight - context.offsetHeight)) + 'px';
     context.querySelector('button').focus();
   }
-  function power(mode) {
+  function restart() {
     if (!powerScreen.hidden) return;
     playSound('shutdown');
     manager.closeAll();
     select();
     powerScreen.hidden = false;
-    $('#power-title').textContent = mode === 'restart' ? '正在重新啟動 5G OS' : '5G OS 已關機';
-    $('#power-status').textContent = mode === 'restart' ? '載入桌面…' : '正在返回班級網站…';
-    if (mode === 'restart') setTimeout(() => { boot(); playSound('startup'); }, 950);
-    else setTimeout(() => window.location.replace('https://classroom-5g-universe.vercel.app/'), 400);
+    $('#power-title').textContent = '正在重新啟動 5G OS';
+    $('#power-status').textContent = '載入桌面…';
+    setTimeout(() => { boot(); playSound('startup'); }, 950);
   }
   function boot() { powerScreen.hidden = true; drawShortcuts(); open('computer', false); }
 
@@ -259,7 +258,8 @@
     hideMenus();
     if (launch) open(launch);
     if (themeChoice) { setTheme(themeChoice); start.focus(); }
-    if (system === 'off' || system === 'restart') power(system);
+    if (system === 'off') window.location.replace('https://classroom-5g-universe.vercel.app/');
+    if (system === 'restart') restart();
     if (system === 'refresh') { select(); drawShortcuts(); notify('桌面已重新整理'); }
     if (system === 'sort') {
       sortOrder = sortOrder === 'name' ? 'default' : 'name';

@@ -3,6 +3,24 @@
 
   const one = (root, selector) => root.querySelector(selector);
   const ui = (action, label, attrs = '') => `<button type="button" class="ui-button" data-act="${action}" ${attrs}>${label}</button>`;
+  // Two-step in-page confirmation: native confirm() can be blocked silently
+  // in some embedded/mobile browsers, leaving the button apparently dead.
+  function armConfirm(button, prompt, action) {
+    if (button.dataset.armed === 'true') {
+      clearTimeout(Number(button.dataset.armTimer));
+      delete button.dataset.armed;
+      button.innerHTML = button.dataset.armLabel;
+      action();
+      return;
+    }
+    button.dataset.armLabel = button.innerHTML;
+    button.dataset.armed = 'true';
+    button.textContent = prompt;
+    button.dataset.armTimer = String(setTimeout(() => {
+      delete button.dataset.armed;
+      button.innerHTML = button.dataset.armLabel;
+    }, 3000));
+  }
   function download(blob, filename) {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
@@ -106,9 +124,14 @@
         system.storage.set('trash', items.slice(0,8));
         window.dispatchEvent(new Event('os-note'));
         system.open('note');
-      } else {
-        if (!confirm('確定清空資源回收筒？')) return;
-        system.storage.set('trash', []);
+      } else if (button.dataset.act === 'empty') {
+        armConfirm(button, '確定清空？再按一次', () => {
+          system.storage.set('trash', []);
+          system.onRecycle();
+          update();
+          system.notify('資源回收筒已清空');
+        });
+        return;
       }
       system.onRecycle();
       update();
@@ -164,7 +187,7 @@
       if (!button) return;
       if (button.dataset.color) updateColor(button.dataset.color);
       if (button.dataset.act==='eraser') { erasing=!erasing; eraser.setAttribute('aria-pressed',String(erasing)); }
-      if (button.dataset.act==='clear' && confirm('確定清空畫布？')) clear();
+      if (button.dataset.act==='clear') armConfirm(button, '確定清空？再按一次', () => { clear(); system.notify('畫布已清空'); });
       if (button.dataset.act==='download') canvas.toBlob(blob=>blob?download(blob,'5G-小畫家.png'):system.notify('無法產生圖片'),'image/png');
     });
     custom.addEventListener('input',()=>updateColor(custom.value));

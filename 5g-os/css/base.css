@@ -36,12 +36,12 @@ button svg, .os-icon { display:inline-block; width:1.2em; height:1.2em; flex:non
 .ui-button { min-height:34px; }
 .start-button { height:34px; flex:none; padding-inline:9px 12px; color:var(--start-text); background:var(--start); font-weight:850; }
 .start-button .os-icon { width:23px; height:23px; }
-.window-tabs { align-self:stretch; min-width:0; flex:1; display:flex; align-items:center; gap:5px; overflow:auto hidden; scrollbar-width:thin; }
-.task-tab { justify-content:flex-start; min-width:0; max-width:185px; flex:0 1 165px; height:32px; white-space:nowrap; }
+.window-tabs { align-self:stretch; min-width:0; flex:1; display:flex; align-items:center; gap:5px; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:thin; padding-bottom:2px; }
+.task-tab { justify-content:flex-start; min-width:96px; max-width:185px; flex:1 1 140px; height:32px; white-space:nowrap; }
 .task-tab span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
 .task-tab[data-state="active"], .start-button[aria-expanded="true"], .ui-button[aria-pressed="true"] { border-style:inset; background:var(--selection); color:var(--text); }
 .task-tab[data-state="minimized"] { opacity:.72; }
-.tray { display:flex; align-items:center; flex:none; gap:6px; height:34px; padding:2px 5px; border:1px solid color-mix(in srgb,var(--line) 76%,transparent); border-radius:var(--control-radius); background:color-mix(in srgb,var(--panel) 12%,transparent); }
+.tray { position:relative; z-index:1; display:flex; align-items:center; flex:none; gap:6px; height:34px; padding:2px 5px; border:1px solid color-mix(in srgb,var(--line) 76%,transparent); border-radius:var(--control-radius); background:color-mix(in srgb,var(--panel) 12%,transparent); }
 .tray button { width:30px; height:28px; padding:1px; flex:none; }
 .tray button[aria-pressed="false"] { opacity:.62; }
 .tray-clock { display:flex; align-items:center; gap:5px; color:var(--start-text); font-family:Consolas,monospace; font-size:.88rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
@@ -175,7 +175,7 @@ button svg, .os-icon { display:inline-block; width:1.2em; height:1.2em; flex:non
   .desktop-icon .os-icon { width:37px;height:37px; }
   .desktop-icon { font-size:.73rem; }
   .taskbar { gap:4px; }
-  .task-tab { flex-basis:110px; min-width:40px; padding-inline:4px; }
+  .task-tab { flex:0 0 104px; min-width:104px; padding-inline:4px; }
   .tray { gap:4px;padding-inline:3px; }
   .tray button { width:27px; }
   .tray-clock > span { display:none; }

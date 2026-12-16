@@ -187,7 +187,7 @@
     $('#power-status').textContent = '載入桌面…';
     setTimeout(() => { boot(); playSound('startup'); }, 950);
   }
-  function boot() { powerScreen.hidden = true; drawShortcuts(); open('computer', false); }
+  function boot() { powerScreen.hidden = true; drawShortcuts(); if (window.innerWidth > 600) open('computer', false); }
 
   function startMenuLayout() {
     return { win98:'win98', winxp:'luna', win7:'aero', dark5g:'dark5g' }[theme];
